@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TranVanTung_231230954")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+08ad3031441f29840a59e0a4e85d3167aa1b88ee")]
 [assembly: System.Reflection.AssemblyProductAttribute("TranVanTung_231230954")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TranVanTung_231230954")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

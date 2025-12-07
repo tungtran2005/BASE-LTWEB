@@ -47,7 +47,7 @@ namespace TranVanTung_231230954.Controllers
         public IActionResult CreateProduct(HangHoa hangHoa)
         {
             QlhangHoaContext context = new QlhangHoaContext();
-            if(!ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
                 ViewBag.MaLoai = new SelectList(new QlhangHoaContext().LoaiHangs.ToList(), "MaLoai", "TenLoai");
                 return View(hangHoa);
@@ -71,6 +71,17 @@ namespace TranVanTung_231230954.Controllers
             return PartialView("MainContent", listHangHoa);
         }
         public IActionResult DeleteProduct(int maHang)
+        {
+            QlhangHoaContext context = new QlhangHoaContext();
+            var hangHoa = context.HangHoas.Find(maHang);
+            if (hangHoa == null)
+            {
+                Console.WriteLine("Không tìm th?y hàng hóa v?i mã hàng: " + maHang);
+            }
+            return View(hangHoa);
+        }
+        [HttpPost]
+        public IActionResult DeleteProductConfirmed(int maHang)
         {
             QlhangHoaContext context = new QlhangHoaContext();
             var hangHoa = context.HangHoas.Find(maHang);
