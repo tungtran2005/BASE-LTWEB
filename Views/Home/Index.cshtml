@@ -1,0 +1,45 @@
+﻿@model IEnumerable<TranVanTung_231230954.Models.Entity.HangHoa>
+
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/TranVanTung_Layout.cshtml";
+}
+    <partial name="MainContent" model="Model" />
+@section Scripts {
+	<script>
+		$("li").click(function() {
+			var id = $(this).data("id");
+			$.ajax({
+				url:"/Home/LoadProductByCategory",
+				type:"GET",
+				data:{ maLoai: id },
+				success:function(response) {
+					$("#main").html(response);
+				}
+			});
+			});
+		$("#searchBtn").click(function() {
+
+            var keyword = $(this).prev().val();
+			$.ajax({
+				url:"/Home/SearchProduct",
+				type:"GET",
+                data:{ tuKhoa: keyword },
+				success:function(response){
+                    $("#main").html(response);
+				}
+			});
+
+		});
+		$(".btn-clear").click(function() {
+			
+            var idProduct = $(this).data("id");
+			alert(idProduct);
+			// $.ajax({
+   //              url:"/Home/DeleteProduct",
+   //              type:"POST",
+			// 	data : {maHang : }
+			// });
+        });
+	</script>
+}
